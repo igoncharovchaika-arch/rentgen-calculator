@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Окупается ли рентген</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: #f5f5f3; color: #1a1a18; font-size: 15px; line-height: 1.6; }
+.page { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.subtitle { font-size: 12px; color: #888; margin-bottom: 1.5rem; line-height: 1.5; }
+.sec { margin-bottom: 1rem; background: #fff; border-radius: 12px; border: 0.5px solid #e0dfd8; padding: 1rem; }
+.st { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 0.5px solid #ebebeb; }
+.sl { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; gap: 2px 8px; margin-bottom: 12px; align-items: center; }
+.sl-lbl { grid-column: 1 / -1; font-size: 13px; color: #444; line-height: 1.4; }
+.hint { font-size: 11px; color: #aaa; }
+input[type=range] { grid-column: 1; width: 100%; accent-color: #333; cursor: pointer; margin-top: 2px; }
+.sl-val { grid-column: 2; grid-row: 2; font-size: 13px; font-weight: 600; color: #1a1a18; white-space: nowrap; text-align: right; padding-left: 8px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 500px) {
+  .g4 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr; }
+}
+.mc { border-radius: 8px; padding: 10px 12px; min-height: 60px; }
+.mc .lb { font-size: 11px; margin-bottom: 3px; }
+.mc .vl { font-size: 15px; font-weight: 600; }
+.mc .sb { font-size: 10px; margin-top: 2px; opacity: .7; }
+.ag { background: #EAF3DE; } .ag .lb { color: #639922; } .ag .vl { color: #3B6D11; }
+.ar { background: #FCEBEB; } .ar .lb { color: #E24B4A; } .ar .vl { color: #A32D2D; }
+.aa { background: #FAEEDA; } .aa .lb { color: #BA7517; } .aa .vl { color: #854F0B; }
+.ab { background: #E6F1FB; } .ab .lb { color: #185FA5; } .ab .vl { color: #0C447C; }
+hr { border: none; border-top: 0.5px solid #e0dfd8; margin: 1rem 0; }
+.note { font-size: 11px; color: #aaa; margin-top: 6px; line-height: 1.5; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+.tbl td { padding: 4px 4px; border-bottom: 0.5px solid #ebebeb; color: #666; }
+.tbl td:last-child { text-align: right; font-weight: 500; color: #1a1a18; white-space: nowrap; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl .cat { color: #aaa; font-size: 11px; padding-top: 8px; }
+.verdict { border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 13px; line-height: 1.6; }
+.vg { background: #EAF3DE; color: #3B6D11; border: 0.5px solid #97C459; }
+.vr { background: #FCEBEB; color: #A32D2D; border: 0.5px solid #F09595; }
+.va { background: #FAEEDA; color: #854F0B; border: 0.5px solid #EF9F27; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Калькулятор рентген-кабинета</h1>
+  <p class="subtitle">Оценка целесообразности открытия рентгена в частной клинике · БЦ класс А, Москва · Средние рыночные цены МСК</p>
+
+  <div class="sec">
+    <div class="st">Выручка</div>
+    <div class="sl"><span class="sl-lbl">Исследований в день</span><input type="range" id="s_st" min="1" max="40" step="1" value="5"><span class="sl-val" id="v_st">5</span></div>
+    <div class="sl"><span class="sl-lbl">Цена исследования, ₽</span><input type="range" id="s_pr" min="1000" max="15000" step="500" value="5000"><span class="sl-val" id="v_pr">5 000</span></div>
+    <div class="sl"><span class="sl-lbl">Рабочих дней в году</span><input type="range" id="s_wd" min="200" max="365" step="1" value="365"><span class="sl-val" id="v_wd">365</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Аренда и помещение</div>
+    <div class="sl"><span class="sl-lbl">Аренда БЦ кл. А, ₽/м²/год</span><input type="range" id="s_rn" min="20000" max="70000" step="1000" value="36000"><span class="sl-val" id="v_rn">36 000</span></div>
+    <div class="sl"><span class="sl-lbl">Площадь кабинета, м² <span class="hint">мин. 40 по СанПиН 2.6.1.1192-03</span></span><input type="range" id="s_ar" min="40" max="80" step="1" value="50"><span class="sl-val" id="v_ar">50</span></div>
+    <div class="sl"><span class="sl-lbl">Коммунальные услуги, ₽/мес <span class="hint">электро + эксплуатация БЦ</span></span><input type="range" id="s_ut" min="5000" max="100000" step="1000" value="5000"><span class="sl-val" id="v_ut">5 000</span></div>
+    <div class="sl"><span class="sl-lbl">Охрана / пропуска, ₽/мес</span><input type="range" id="s_sec" min="0" max="30000" step="1000" value="2000"><span class="sl-val" id="v_sec">2 000</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Капвложения (разово) — средние цены МСК</div>
+    <div class="sl"><span class="sl-lbl">Аппарат DR, ₽ <span class="hint">премиум сегмент: 4–10 млн</span></span><input type="range" id="s_eq" min="4000000" max="10000000" step="100000" value="7000000"><span class="sl-val" id="v_eq">7 000 000</span></div>
+    <div class="sl"><span class="sl-lbl">Отделка кабинета, ₽ <span class="hint">~4 600–6 000 ₽/м², спец. покрытия</span></span><input type="range" id="s_fi" min="150000" max="1500000" step="25000" value="400000"><span class="sl-val" id="v_fi">400 000</span></div>
+    <div class="sl"><span class="sl-lbl">Радиационная защита, ₽ <span class="hint">свинец, баритовая шт., двери, ставни</span></span><input type="range" id="s_rp" min="150000" max="1200000" step="25000" value="450000"><span class="sl-val" id="v_rp">450 000</span></div>
+    <div class="sl"><span class="sl-lbl">Вентиляция спец., ₽ <span class="hint">повышенная кратность, охл. аппарата</span></span><input type="range" id="s_vent" min="100000" max="600000" step="25000" value="200000"><span class="sl-val" id="v_vent">200 000</span></div>
+    <div class="sl"><span class="sl-lbl">ИТ-инфраструктура (PACS, DICOM, РС), ₽</span><input type="range" id="s_it" min="50000" max="500000" step="25000" value="175000"><span class="sl-val" id="v_it">175 000</span></div>
+    <div class="sl"><span class="sl-lbl">Мебель и оснащение, ₽</span><input type="range" id="s_furn" min="50000" max="400000" step="10000" value="120000"><span class="sl-val" id="v_furn">120 000</span></div>
+    <div class="sl"><span class="sl-lbl">СИЗ персонала, ₽ <span class="hint">фартуки, воротники, перчатки, дозиметры</span></span><input type="range" id="s_rg" min="30000" max="200000" step="5000" value="70000"><span class="sl-val" id="v_rg">70 000</span></div>
+    <div class="sl"><span class="sl-lbl">Срок амортизации, лет</span><input type="range" id="s_dep" min="3" max="10" step="1" value="7"><span class="sl-val" id="v_dep">7</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Регуляторика (разово) — средние цены МСК</div>
+    <div class="sl"><span class="sl-lbl">Проект радзащиты + согласование, ₽ <span class="hint">орг. с лицензией Роспотребнадзора</span></span><input type="range" id="s_proj" min="50000" max="300000" step="5000" value="110000"><span class="sl-val" id="v_proj">110 000</span></div>
+    <div class="sl"><span class="sl-lbl">СЭЭ Роспотребнадзора, ₽</span><input type="range" id="s_sep" min="20000" max="200000" step="5000" value="70000"><span class="sl-val" id="v_sep">70 000</span></div>
+    <div class="sl"><span class="sl-lbl">Лицензия на ИИИ «под ключ», ₽</span><input type="range" id="s_lic" min="50000" max="300000" step="10000" value="150000"><span class="sl-val" id="v_lic">150 000</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Персонал (ФОТ × 12 × 1.302)</div>
+    <div class="sl"><span class="sl-lbl">Рентгенолог, ₽/мес <span class="hint">до 600 тыс. — топ МСК</span></span><input type="range" id="s_doc" min="60000" max="600000" step="5000" value="250000"><span class="sl-val" id="v_doc">250 000</span></div>
+    <div class="sl"><span class="sl-lbl">Рентгенолаборант, ₽/мес <span class="hint">до 300 тыс. — топ МСК</span></span><input type="range" id="s_lab" min="40000" max="300000" step="5000" value="200000"><span class="sl-val" id="v_lab">200 000</span></div>
+    <div class="sl"><span class="sl-lbl">Администратор (доля), ₽/мес</span><input type="range" id="s_adm" min="0" max="50000" step="5000" value="20000"><span class="sl-val" id="v_adm">20 000</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Операционные расходы (ежегодно)</div>
+    <div class="sl"><span class="sl-lbl">Метрология и сертификация, ₽/год</span><input type="range" id="s_metr" min="5000" max="100000" step="5000" value="40000"><span class="sl-val" id="v_metr">40 000</span></div>
+    <div class="sl"><span class="sl-lbl">Дозиметрический контроль, ₽/год</span><input type="range" id="s_doz" min="5000" max="60000" step="2000" value="20000"><span class="sl-val" id="v_doz">20 000</span></div>
+    <div class="sl"><span class="sl-lbl">Обращение с РА-отходами, ₽/год</span><input type="range" id="s_wst" min="5000" max="80000" step="2000" value="25000"><span class="sl-val" id="v_wst">25 000</span></div>
+    <div class="sl"><span class="sl-lbl">ТО аппарата, ₽/год <span class="hint">~5% от стоимости аппарата</span></span><input type="range" id="s_mnt" min="50000" max="600000" step="10000" value="350000"><span class="sl-val" id="v_mnt">350 000</span></div>
+    <div class="sl"><span class="sl-lbl">Расходники, ₽/исслед <span class="hint">принтер, маркеры, диски</span></span><input type="range" id="s_cons" min="50" max="500" step="25" value="150"><span class="sl-val" id="v_cons">150</span></div>
+    <div class="sl"><span class="sl-lbl">Страхование (имущ. + проф. ответств.), ₽/год</span><input type="range" id="s_ins" min="10000" max="200000" step="5000" value="70000"><span class="sl-val" id="v_ins">70 000</span></div>
+    <div class="sl"><span class="sl-lbl">Маркетинг и продвижение, ₽/год</span><input type="range" id="s_mkt" min="0" max="500000" step="10000" value="100000"><span class="sl-val" id="v_mkt">100 000</span></div>
+    <div class="sl"><span class="sl-lbl">ПО (МИС, DICOM-лицензия), ₽/год</span><input type="range" id="s_soft" min="0" max="200000" step="5000" value="60000"><span class="sl-val" id="v_soft">60 000</span></div>
+    <div class="sl"><span class="sl-lbl">Обучение персонала, ₽/год</span><input type="range" id="s_edu" min="0" max="100000" step="5000" value="30000"><span class="sl-val" id="v_edu">30 000</span></div>
+    <div class="sl"><span class="sl-lbl">Юридич. и бухг. сопровождение, ₽/год</span><input type="range" id="s_acct" min="0" max="200000" step="10000" value="60000"><span class="sl-val" id="v_acct">60 000</span></div>
+    <div class="sl"><span class="sl-lbl">Непредвиденные, % от расходов</span><input type="range" id="s_misc" min="1" max="10" step="1" value="3"><span class="sl-val" id="v_misc">3%</span></div>
+  </div>
+
+  <hr>
+
+  <div class="sec">
+    <div class="st">Итоговые показатели</div>
+    <div class="g4" id="kpi_cards" style="margin-bottom:10px">
+      <div class="mc ag"><div class="lb">Выручка в год</div><div class="vl">—</div></div>
+      <div class="mc ar"><div class="lb">Расходы в год</div><div class="vl">—</div></div>
+      <div class="mc ar"><div class="lb">Прибыль / убыток</div><div class="vl">—</div></div>
+      <div class="mc aa"><div class="lb">Рентабельность</div><div class="vl">—</div></div>
+    </div>
+    <div class="verdict vr" id="verdict">Считаем...</div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Капвложения и окупаемость</div>
+    <div class="g3" id="capex_cards">
+      <div class="mc ab"><div class="lb">Капвложения итого</div><div class="vl">—</div></div>
+      <div class="mc aa"><div class="lb">Окупаемость</div><div class="vl">—</div></div>
+      <div class="mc aa"><div class="lb">Точка безубыточности</div><div class="vl">—</div></div>
+    </div>
+    <p class="note" id="cap_note"> </p>
+  </div>
+
+  <div class="sec">
+    <div class="st">Структура расходов (в год)</div>
+    <table class="tbl" id="cost_tbl"><tr><td>Загрузка...</td></tr></table>
+  </div>
+
+  <p style="font-size:11px;color:#bbb;margin-top:1.5rem;text-align:center">Сгенерировано с помощью Claude · Расчёт носит ориентировочный характер · Данные актуальны для Москвы, 2025</p>
+</div>
+
+<script>
+function fmt(n){return Math.round(n).toLocaleString('ru-RU')}
+function fmtM(n){return (n/1000000).toFixed(2)+' млн ₽'}
+function fmtK(n){return Math.round(n/1000)+' тыс.'}
+function pct(a,b){return b>0?Math.round(a/b*100):0}
+function g(id){return +document.getElementById(id).value}
+function sv(id,txt){var el=document.getElementById('v_'+id.replace('s_',''));if(el)el.textContent=txt}
+
+function update(){
+  var studies=g('s_st'),price=g('s_pr'),wd=g('s_wd');
+  var rent=g('s_rn'),area=g('s_ar'),ut=g('s_ut'),sec=g('s_sec');
+  var eq=g('s_eq'),fi=g('s_fi'),rp=g('s_rp'),vent=g('s_vent'),it=g('s_it'),furn=g('s_furn'),rg=g('s_rg'),dep=g('s_dep');
+  var proj=g('s_proj'),sep=g('s_sep'),lic=g('s_lic');
+  var doc=g('s_doc'),lab=g('s_lab'),adm=g('s_adm');
+  var metr=g('s_metr'),doz=g('s_doz'),wst=g('s_wst');
+  var mnt=g('s_mnt'),cons=g('s_cons'),ins=g('s_ins'),mkt=g('s_mkt'),soft=g('s_soft'),edu=g('s_edu'),acct=g('s_acct'),miscPct=g('s_misc');
+
+  sv('s_st',studies);sv('s_pr',fmt(price));sv('s_wd',wd);
+  sv('s_rn',fmt(rent));sv('s_ar',area);sv('s_ut',fmt(ut));sv('s_sec',fmt(sec));
+  sv('s_eq',fmt(eq));sv('s_fi',fmt(fi));sv('s_rp',fmt(rp));sv('s_vent',fmt(vent));sv('s_it',fmt(it));sv('s_furn',fmt(furn));sv('s_rg',fmt(rg));sv('s_dep',dep);
+  sv('s_proj',fmt(proj));sv('s_sep',fmt(sep));sv('s_lic',fmt(lic));
+  sv('s_doc',fmt(doc));sv('s_lab',fmt(lab));sv('s_adm',fmt(adm));
+  sv('s_metr',fmt(metr));sv('s_doz',fmt(doz));sv('s_wst',fmt(wst));
+  sv('s_mnt',fmt(mnt));sv('s_cons',fmt(cons));sv('s_ins',fmt(ins));sv('s_mkt',fmt(mkt));sv('s_soft',fmt(soft));sv('s_edu',fmt(edu));sv('s_acct',fmt(acct));sv('s_misc',miscPct+'%');
+
+  var rev=studies*price*wd;
+  var rentY=area*rent,utY=ut*12,secY=sec*12;
+  var capex=eq+fi+rp+vent+it+furn+rg;
+  var capexAmort=capex/dep;
+  var regCapex=proj+sep+lic;
+  var regCapexAmort=regCapex/dep;
+  var docY=doc*12*1.302,labY=lab*12*1.302,admY=adm*12*1.302;
+  var regOper=metr+doz+wst;
+  var consumY=cons*studies*wd;
+  var operOther=mnt+consumY+ins+mkt+soft+edu+acct;
+  var subtotal=rentY+utY+secY+capexAmort+regCapexAmort+docY+labY+admY+regOper+operOther;
+  var misc=subtotal*miscPct/100;
+  var totalCosts=subtotal+misc;
+  var profit=rev-totalCosts;
+  var margin=rev>0?profit/rev*100:0;
+  var totalCapex=capex+regCapex;
+  var payback=profit>0?totalCapex/profit:Infinity;
+  var bre=Math.ceil(totalCosts/price/wd);
+
+  var rows=[
+    ['ПОМЕЩЕНИЕ',''],
+    ['Аренда ('+area+' м² × '+fmt(rent)+')',rentY],
+    ['Коммунальные услуги',utY],['Охрана / пропуска',secY],
+    ['ПЕРСОНАЛ (с налогами)',''],
+    ['Рентгенолог',docY],['Рентгенолаборант',labY],['Администратор',admY],
+    ['АМОРТИЗАЦИЯ',''],
+    ['Аппарат DR + оснащение',capexAmort],
+    ['Лицензии, проект, СЭЭ',regCapexAmort],
+    ['РЕГУЛЯТОРИКА ЕЖЕГОДНАЯ',''],
+    ['Метрология',metr],['Дозиметрия',doz],['РА-отходы',wst],
+    ['ОПЕРАЦИОННЫЕ',''],
+    ['ТО аппарата',mnt],['Расходники',consumY],['Страхование',ins],
+    ['Маркетинг',mkt],['ПО',soft],['Обучение',edu],['Бухгалтерия/юристы',acct],
+    ['Непредвиденные ('+miscPct+'%)',misc]
+  ];
+  var html='';
+  rows.forEach(function(r){
+    if(r[1]===''){html+='<tr><td colspan="2" class="cat">'+r[0]+'</td></tr>';}
+    else{var share=pct(r[1],totalCosts);html+='<tr><td>'+r[0]+'</td><td>'+fmt(Math.round(r[1]))+' ₽ <span style="color:#bbb;font-weight:400">'+share+'%</span></td></tr>';}
+  });
+  html+='<tr><td style="font-weight:600;color:#1a1a18;padding-top:8px">ИТОГО расходов</td><td style="font-weight:600;color:#1a1a18;padding-top:8px;white-space:nowrap">'+fmt(Math.round(totalCosts))+' ₽</td></tr>';
+  document.getElementById('cost_tbl').innerHTML=html;
+
+  var vc=profit>0?'ag':'ar';
+  var mc2=margin>20?'ag':margin>0?'aa':'ar';
+  var pc=payback<5?'ag':payback<8?'aa':'ar';
+
+  document.getElementById('kpi_cards').innerHTML=
+    '<div class="mc ag"><div class="lb">Выручка в год</div><div class="vl">'+fmtM(rev)+'</div><div class="sb">'+fmt(studies*price)+' ₽/день</div></div>'+
+    '<div class="mc ar"><div class="lb">Расходы в год</div><div class="vl">'+fmtM(totalCosts)+'</div><div class="sb">'+fmt(Math.round(totalCosts/12))+' ₽/мес</div></div>'+
+    '<div class="mc '+vc+'"><div class="lb">Прибыль / убыток</div><div class="vl">'+(profit>0?'+':'')+fmtM(profit)+'</div><div class="sb">в год</div></div>'+
+    '<div class="mc '+mc2+'"><div class="lb">Рентабельность</div><div class="vl">'+Math.round(margin)+'%</div><div class="sb">маржа</div></div>';
+
+  document.getElementById('capex_cards').innerHTML=
+    '<div class="mc ab"><div class="lb">Капвложения итого</div><div class="vl">'+fmtM(totalCapex)+'</div><div class="sb">разово на старте</div></div>'+
+    '<div class="mc '+pc+'"><div class="lb">Окупаемость</div><div class="vl">'+(isFinite(payback)?payback.toFixed(1)+' лет':'∞')+'</div><div class="sb">при текущей прибыли</div></div>'+
+    '<div class="mc aa"><div class="lb">Точка безубыточности</div><div class="vl">'+bre+' иссл./день</div><div class="sb">мин. для выхода в 0</div></div>';
+
+  document.getElementById('cap_note').textContent='Аппарат '+fmtK(eq)+', отделка '+fmtK(fi)+', радзащита '+fmtK(rp)+', вентиляция '+fmtK(vent)+', ИТ '+fmtK(it)+', мебель '+fmtK(furn)+', СИЗ '+fmtK(rg)+', проект+СЭЭ+лицензия '+fmtK(regCapex)+' тыс.';
+
+  var vc2,vt;
+  if(profit>0&&payback<5){vc2='vg';vt='<strong>Целесообразно.</strong> Прибыль '+fmtM(profit)+'/год, окупаемость '+payback.toFixed(1)+' лет. Точка безубыточности — '+bre+' иссл./день.';}
+  else if(profit>0&&payback<9){vc2='va';vt='<strong>Под вопросом.</strong> Прибыль '+fmtM(profit)+'/год, окупаемость '+payback.toFixed(1)+' лет. Точка безубыточности — '+bre+' иссл./день.';}
+  else if(profit<=0){vc2='vr';vt='<strong>Нецелесообразно</strong> при текущих параметрах. Убыток '+fmtM(Math.abs(profit))+'/год. Для выхода в ноль нужно минимум '+bre+' иссл./день при цене '+fmt(price)+' ₽.';}
+  else{vc2='vr';vt='<strong>Окупаемость '+payback.toFixed(1)+' лет</strong> — слишком долго. Нужно минимум '+bre+' иссл./день.';}
+  document.getElementById('verdict').className='verdict '+vc2;
+  document.getElementById('verdict').innerHTML=vt;
+}
+
+var ids=['s_st','s_pr','s_wd','s_rn','s_ar','s_ut','s_sec','s_eq','s_fi','s_rp','s_vent','s_it','s_furn','s_rg','s_dep','s_proj','s_sep','s_lic','s_doc','s_lab','s_adm','s_metr','s_doz','s_wst','s_mnt','s_cons','s_ins','s_mkt','s_soft','s_edu','s_acct','s_misc'];
+ids.forEach(function(id){document.getElementById(id).addEventListener('input',update);});
+
+// Запускаем сразу и ещё раз с задержкой — фикс для iOS Safari
+update();
+document.addEventListener('DOMContentLoaded', function(){ update(); });
+setTimeout(function(){ update(); }, 100);
+setTimeout(function(){ update(); }, 500);
+</script>
+</body>
+</html>
